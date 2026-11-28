@@ -97,10 +97,12 @@ public class HudManager : MonoBehaviour
         fadeController.FadeIn();
         
         yield return new WaitForSeconds(0.3f);
-        
-        GameManager.instance.ActiveNpc.GetComponent<Animator>().SetTrigger("Victory");
-        
-        yield return new WaitForSeconds(2f);
+
+        if (!GameManager.instance.UsesCameraMovement2)
+        {
+            GameManager.instance.ActiveNpc.GetComponent<Animator>().SetTrigger("Victory");
+            yield return new WaitForSeconds(2f);
+        }
         
         GameManager.instance.ChangeWorldState(true);
     }

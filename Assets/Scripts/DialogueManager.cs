@@ -106,9 +106,7 @@ public class DialogueManager : MonoBehaviour
         isDialogueActive = false;
         dialogueText.text = "";
 
-        if (currentDialogue.Collect) GameManager.instance.StartCollection();
-        else GameManager.instance.EndCollection();
-        
+        GameManager.instance.HandleCollection(currentDialogue.Collect);
 
         if (!currentDialogue.EndPuzle) GameManager.instance.ChangeTalking(false);
         else StartCoroutine(Fade());

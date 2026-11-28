@@ -34,7 +34,26 @@ public class NPCDialogue : MonoBehaviour
 
     public void Talk()
     {
-        dialogueManager.StartDialogue(characterName, dialogues[actualDialogue], voice, characterFace);
+        int dialogueIndex = actualDialogue;
+
+        if (dialogues.Length >= 4)
+        {
+            if (!GameManager.instance.HasOrb)
+            {
+                dialogueIndex = 0;
+            }
+            else if (!GameManager.instance.IsOrbFull)
+            {
+                dialogueIndex = 1;
+            }
+            else
+            {
+                PuzzleManager puzzleManager = GetComponent<PuzzleManager>();
+                dialogueIndex = puzzleManager != null && puzzleManager.solved ? 3 : 2;
+            }
+        }
+
+        dialogueManager.StartDialogue(characterName, dialogues[dialogueIndex], voice, characterFace);
     }
 
     public void NextDialogue()

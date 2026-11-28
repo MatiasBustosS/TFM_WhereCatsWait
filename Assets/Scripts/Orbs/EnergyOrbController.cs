@@ -31,6 +31,7 @@ public class EnergyOrbController : MonoBehaviour
     private OrbState _currentState = OrbState.Empty;
     private int _collectedCount = 0;
     private Material _orbMaterial;
+    public bool IsFull => _currentState == OrbState.MaxEnergy;
     private float EnergyProgress => orbs == null || orbs.Length == 0
         ? 0f
         : Mathf.Clamp01((float)_collectedCount / orbs.Length);

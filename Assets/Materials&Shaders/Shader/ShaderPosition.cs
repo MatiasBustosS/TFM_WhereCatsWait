@@ -6,6 +6,7 @@ using UnityEngine;
 public class ShaderPosition : MonoBehaviour
 {
     [SerializeField][Min(0.01f)] private float radius = 1f;
+    [SerializeField][Min(0.01f)] private float worldChangeSpeedMultiplier = 5.2f;
     [SerializeField] private string namePos; 
     [SerializeField] private string nameRadius; 
     private float _speed = 0.05f;
@@ -35,7 +36,7 @@ public class ShaderPosition : MonoBehaviour
     {
         while (radius < 999f)
         {
-            radius = Mathf.Lerp(radius, 1000f, _speed/10 * Time.deltaTime);
+            radius = Mathf.Lerp(radius, 1000f, _speed / 10f * worldChangeSpeedMultiplier * Time.deltaTime);
 
             if (radius > 170f) _speed = 1f;
 

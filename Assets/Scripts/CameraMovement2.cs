@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using Unity.Cinemachine;
 using Unity.Cinemachine.TargetTracking;
@@ -29,7 +30,14 @@ public class CameraMovement2 : MonoBehaviour
     [SerializeField] private float duration = 1f;
     [SerializeField] private float waitTime = 0.5f;
 
+    [Header("Victory Camera")]
+    [SerializeField, Min(1f)] private float victoryDistanceMultiplier = 5f;
+    [SerializeField] private float victoryHeightOffset = 4f;
+    [SerializeField, Min(0f)] private float victoryTravelDuration = 1.5f;
+
     private bool isPlayingAnimation = false;
+    private bool isVictoryCameraAtWideShot;
+    private Vector3 victoryStartingOffset;
     public bool isSelectingAbility { get; private set; }
     private Coroutine facingTransition;
     private Vector3 startingFollowOffset;
@@ -100,6 +108,104 @@ public class CameraMovement2 : MonoBehaviour
         GameManager.instance.RailPlayerMovement.SetCanMove(true);
         
         isPlayingAnimation = false;
+    }
+
+    public bool PlayVictoryCameraAnimation(Action onCompleted)
+    {
+        if (isPlayingAnimation)
+        {
+            Debug.LogError("A camera animation is already playing.", this);
+            return false;
+        }
+
+        if (isVictoryCameraAtWideShot)
+        {
+            Debug.LogError("The victory camera is already at its wide shot.", this);
+            return false;
+        }
+
+        if (cinemachineFollow == null)
+        {
+            Debug.LogError("Assign a CinemachineFollow reference before playing the victory camera animation.", this);
+            return false;
+        }
+
+        if (GameManager.instance == null || GameManager.instance.RailPlayerMovement == null)
+        {
+            Debug.LogError("A GameManager with a RailPlayerMovement reference is required for the victory camera animation.", this);
+            return false;
+        }
+
+        if (onCompleted == null)
+        {
+            Debug.LogError("A completion callback is required for the victory camera animation.", this);
+            return false;
+        }
+
+        if (facingTransition != null)
+        {
+            StopCoroutine(facingTransition);
+            facingTransition = null;
+        }
+
+        victoryStartingOffset = cinemachineFollow.FollowOffset;
+        Vector3 victoryOffset = victoryStartingOffset * Mathf.Max(1f, victoryDistanceMultiplier);
+        victoryOffset.y += victoryHeightOffset;
+
+        isPlayingAnimation = true;
+        GameManager.instance.RailPlayerMovement.SetCanMove(false);
+        StartCoroutine(VictoryCameraAnimation(victoryStartingOffset, victoryOffset, onCompleted));
+        return true;
+    }
+
+    public bool ReturnFromVictoryCamera(Action onCompleted)
+    {
+        if (!isVictoryCameraAtWideShot || isPlayingAnimation)
+        {
+            Debug.LogError("The victory camera must be at its wide shot before it can return.", this);
+            return false;
+        }
+
+        if (cinemachineFollow == null)
+        {
+            Debug.LogError("Assign a CinemachineFollow reference before returning the victory camera.", this);
+            return false;
+        }
+
+        if (onCompleted == null)
+        {
+            Debug.LogError("A completion callback is required when returning the victory camera.", this);
+            return false;
+        }
+
+        isPlayingAnimation = true;
+        StartCoroutine(ReturnVictoryCamera(onCompleted));
+        return true;
+    }
+
+    public bool IsAtVictoryWideShot => isVictoryCameraAtWideShot;
+    public float VictoryTravelDuration => victoryTravelDuration;
+
+    private IEnumerator VictoryCameraAnimation(
+        Vector3 startingOffset,
+        Vector3 victoryOffset,
+        Action onCompleted)
+    {
+        yield return MoveCamera(startingOffset, victoryOffset, victoryTravelDuration);
+
+        isVictoryCameraAtWideShot = true;
+        isPlayingAnimation = false;
+        onCompleted();
+    }
+
+    private IEnumerator ReturnVictoryCamera(Action onCompleted)
+    {
+        Vector3 currentOffset = cinemachineFollow.FollowOffset;
+        yield return MoveCamera(currentOffset, victoryStartingOffset, victoryTravelDuration);
+
+        isVictoryCameraAtWideShot = false;
+        isPlayingAnimation = false;
+        onCompleted();
     }
 
     // Transición suave del offset y la posición de pantalla de la cámara.

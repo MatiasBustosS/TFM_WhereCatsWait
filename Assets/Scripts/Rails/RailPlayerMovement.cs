@@ -21,6 +21,7 @@ public class RailPlayerMovement : MonoBehaviour
     [SerializeField] private float moveSpeed = 5f;
     [SerializeField] private float jumpForce = 10f;
     [SerializeField] private float gravity = -20f;
+    [SerializeField, Min(0.1f)] private float victoryJumpHeight = 1.5f;
 
     [Header("Selección de rama")]
     [Tooltip("Qué tan alineado debe estar el input con una rama (0-1) para poder tomarla.")]
@@ -341,6 +342,36 @@ public class RailPlayerMovement : MonoBehaviour
         }
 
         _jumpRequested = false;
+    }
+
+    public IEnumerator PlayVictoryJump()
+    {
+        if (_controller == null)
+        {
+            Debug.LogError("RailPlayerMovement must be initialized before the victory jump.", this);
+            yield break;
+        }
+
+        while (!_controller.isGrounded)
+        {
+            HandleGravity();
+            animator?.SetBool("IsGround", _controller.isGrounded);
+            yield return null;
+        }
+
+        _verticalVelocity.y = Mathf.Sqrt(Mathf.Max(0.1f, victoryJumpHeight) * -2f * gravity);
+        animator?.SetTrigger("Jump");
+
+        while (true)
+        {
+            HandleGravity();
+            animator?.SetBool("IsGround", _controller.isGrounded);
+
+            if (_controller.isGrounded && _verticalVelocity.y <= 0f)
+                yield break;
+
+            yield return null;
+        }
     }
 
     private void HandleInteract()
