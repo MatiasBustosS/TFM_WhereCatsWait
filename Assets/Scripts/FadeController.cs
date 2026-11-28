@@ -43,7 +43,12 @@ public class FadeController : MonoBehaviour
         yield return new WaitForSeconds(0.4f);
         SceneManager.LoadScene("EndGame");
     }
-    
-    
+
+    public IEnumerator backMenu2()
+    {
+        animator.SetTrigger("FadeOut");
+        yield return new WaitForSeconds(0.4f);
+        SceneManager.LoadScene("MenuPrincipal");
+    }
     
 }
