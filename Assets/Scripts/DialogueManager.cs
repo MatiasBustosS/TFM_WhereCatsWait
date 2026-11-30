@@ -106,29 +106,47 @@ public class DialogueManager : MonoBehaviour
         isDialogueActive = false;
         dialogueText.text = "";
 
-        GameManager.instance.HandleCollection(currentDialogue.Collect);
+        if (currentDialogue.Start)
+        {
+            GameManager.instance.StartCollection();
+            GameManager.instance.ActiveNpc.NextDialogue();
+            GameManager.instance.RailPlayerMovement.SetCanMove(true);
+        }
 
-        if (!currentDialogue.EndPuzle) GameManager.instance.ChangeTalking(false);
-        else StartCoroutine(Fade());
+        if (currentDialogue.Collect)
+        {
+            GameManager.instance.RailPlayerMovement.SetCanMove(true);
+        }
         
-        if(currentDialogue.FinishLevel) StartCoroutine(HudManager.Instance._FadeController.backMenu());
+        else if (currentDialogue.EndPuzle)
+        {
+            StartCoroutine(Fade());
+            GameManager.instance.EndCollection();
+        }
         
-        GameManager.instance.RailPlayerMovement.SetCanMove(true);
+        else if (currentDialogue.FinishLevel)
+        {
+            StartCoroutine(HudManager.Instance._FadeController.backMenu());
+        }
+        
+        GameManager.instance.ChangeTalking(false);
     }
 
     IEnumerator Fade()
     {
+        var npc = GameManager.instance.ActiveNpc;
+        var puzzleManager = npc != null ? npc.GetComponent<PuzzleManager>() : null;
+
+        if (puzzleManager == null || puzzleManager.solved)
+        {
+            GameManager.instance.RailPlayerMovement.SetCanMove(true);
+            yield break;
+        }
+
         HudManager.Instance._FadeController.FadeOut();
         yield return new WaitForSeconds(0.4f);
-        
-        var puzzleManager = GameManager.instance.ActiveNpc.GetComponent<PuzzleManager>();
-        
-        if (puzzleManager != null)
-        {
-            if (puzzleManager.solved) yield break;
-        
-            HudManager.Instance.OpenPuzzle(puzzleManager.puzzleType);
-            puzzleManager.Initialize();
-        }
+
+        HudManager.Instance.OpenPuzzle(puzzleManager.puzzleType);
+        puzzleManager.Initialize();
     }
 }

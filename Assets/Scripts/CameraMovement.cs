@@ -13,6 +13,7 @@ public class CameraMovement : MonoBehaviour
     private Vector3 originalOffset;
 
     private bool isPlayingAnimation = false;
+    public bool IsPlayingAnimation => isPlayingAnimation;
     
     private void Start()
     {
@@ -27,18 +28,18 @@ public class CameraMovement : MonoBehaviour
     private IEnumerator CameraAnimation()
     {
         isPlayingAnimation = true;
-        yield return MoveCamera(originalOffset, targetOffset, duration);
+        yield return MoveCamera(originalOffset, targetOffset, duration, false);
 
         yield return new WaitForSeconds(waitTime);
 
-        yield return MoveCamera(targetOffset, originalOffset, duration);
+        yield return MoveCamera(targetOffset, originalOffset, duration, true);
         
         GameManager.instance.RailPlayerMovement.SetCanMove(true);
         
         isPlayingAnimation = false;
     }
 
-    private IEnumerator MoveCamera(Vector3 from, Vector3 to, float duration)
+    private IEnumerator MoveCamera(Vector3 from, Vector3 to, float duration, bool finish)
     {
         float time = 0f;
 
@@ -54,7 +55,7 @@ public class CameraMovement : MonoBehaviour
 
             yield return null;
         }
-
+        
         cinemachineFollow.FollowOffset = to;
     }
 }

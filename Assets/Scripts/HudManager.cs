@@ -54,20 +54,14 @@ public class HudManager : MonoBehaviour
         
         isTarget = true;
         
+        GameManager.instance.RailPlayerMovement.SetCanMove(false);
+        
         switch (getType)
         {
-            case PuzzleType.Slider:
-                Slider.gameObject.SetActive(true);
-                break;
-            case PuzzleType.PipeMania:
-                PipeMania.gameObject.SetActive(true);
-                break;
-            case PuzzleType.FlowFree:
-                FlowFree.gameObject.SetActive(true);
-                break;
-            case PuzzleType.CirclePuzzle:
-                CirclePuzzle.gameObject.SetActive(true);
-                break;
+            case PuzzleType.Slider: Slider.gameObject.SetActive(true); break;
+            case PuzzleType.PipeMania: PipeMania.gameObject.SetActive(true); break;
+            case PuzzleType.FlowFree: FlowFree.gameObject.SetActive(true); break;
+            case PuzzleType.CirclePuzzle: CirclePuzzle.gameObject.SetActive(true); break;
         }
     }
 
@@ -75,35 +69,34 @@ public class HudManager : MonoBehaviour
     {
         puzzleManager.CheckWin();
     }
-    
+    private bool isClosing;
+
     public void ClosePuzzle()
     {
-        isTarget = false;
-        
-        
-
+        if (isClosing) return;
+        isClosing = true;          // isTarget sigue en true durante el cierre
         StartCoroutine(Wait());
-
     }
 
     private IEnumerator Wait()
     {
         yield return new WaitForSeconds(1f);
-        
+
         Slider.gameObject.SetActive(false);
         PipeMania.gameObject.SetActive(false);
         FlowFree.gameObject.SetActive(false);
         CirclePuzzle.gameObject.SetActive(false);
+
         fadeController.FadeIn();
-        
+
         yield return new WaitForSeconds(0.3f);
 
-        if (!GameManager.instance.UsesCameraMovement2)
-        {
-            GameManager.instance.ActiveNpc.GetComponent<Animator>().SetTrigger("Victory");
-            yield return new WaitForSeconds(2f);
-        }
-        
+        if (GameManager.instance.ActiveNpc != null)
+            GameManager.instance.ActiveNpc.NextDialogue();
+
+        isTarget = false;
+        isClosing = false;
+
         GameManager.instance.ChangeWorldState(true);
     }
 }

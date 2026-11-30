@@ -45,6 +45,8 @@ public class RailPlayerMovement : MonoBehaviour
 
     private bool _jumpRequested;
     private bool canMove = true;
+    
+    public bool CanMove => canMove;
 
     private CharacterController _controller;
     private Vector3 _verticalVelocity;
@@ -167,6 +169,7 @@ public class RailPlayerMovement : MonoBehaviour
             }
             else
             {
+                if (HudManager.Instance.IsTarget) return;
                 npc.Talk();
                 GameManager.instance.ChangeTalking(true);
             }

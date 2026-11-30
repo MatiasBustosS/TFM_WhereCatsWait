@@ -87,7 +87,7 @@ public class EnergyOrbController : MonoBehaviour
     {
         foreach (EnergyCollectable orb in orbs)
         {
-            orb.gameObject.SetActive(true);
+            if(orb != null) orb.gameObject.SetActive(true);
         }
     }
 

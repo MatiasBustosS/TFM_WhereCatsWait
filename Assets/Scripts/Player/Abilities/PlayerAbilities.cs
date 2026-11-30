@@ -106,6 +106,9 @@ public class PlayerAbilities : MonoBehaviour
             return;
         }
 
+        
+        if(!CanAct()) return;
+        
         if (!canUseAbility || !IsAbilityUnlocked(currentAbility))
             return;
 
@@ -114,6 +117,9 @@ public class PlayerAbilities : MonoBehaviour
 
     private void ChangeAbility(InputAction.CallbackContext context)
     {
+        
+        if(!CanAct()) return;
+        
         if (waitingForResumeClick)
             return;
 
@@ -276,6 +282,8 @@ public class PlayerAbilities : MonoBehaviour
 
     private void UseSelectedAbility(CatAbilityType ability)
     {
+        if(!CanAct()) return;
+        
         switch (ability)
         {
             case CatAbilityType.CatVision:
@@ -346,6 +354,15 @@ public class PlayerAbilities : MonoBehaviour
         yield return new WaitForSeconds(abilityCooldown);
 
         canUseAbility = true;
+    }
+
+    private bool CanAct()
+    {
+        if (!GameManager.instance.RailPlayerMovement.CanMove) return false;
+        if(GameManager.instance.IsTalking) return false;
+        if (HudManager.Instance.IsTarget) return false;
+        
+        return true;
     }
     
 }

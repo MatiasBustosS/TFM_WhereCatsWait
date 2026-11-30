@@ -256,7 +256,6 @@ public class GameManager : MonoBehaviour
         if (aikoJump != null) yield return aikoJump;
 
         CompleteVictorySequence();
-        SceneManager.LoadScene("EndGame");
     }
 
     private IEnumerator WaitForAikoJump(Animator npcAnimator)

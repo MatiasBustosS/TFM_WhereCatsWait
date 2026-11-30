@@ -267,6 +267,11 @@ public class CameraMovement2 : MonoBehaviour
     // Coloca la cámara delante del personaje para preparar la vista de habilidad.
     public bool MoveCameraInFront(float transitionDuration)
     {
+        if (GameManager.instance.GetComponent<CameraMovement>().IsPlayingAnimation)
+        {
+            return false;
+        }
+        
         if (cinemachineFollow == null)
         {
             Debug.LogError("CameraMovement requires a CinemachineFollow reference.", this);

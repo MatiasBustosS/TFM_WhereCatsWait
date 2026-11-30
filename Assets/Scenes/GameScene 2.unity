@@ -679,7 +679,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 80323102}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.1184722, y: 0.30667654, z: -0.03850319, w: 0.94362676}
+  m_LocalRotation: {x: 0.11847609, y: 0.30658165, z: -0.038491294, w: 0.9436575}
   m_LocalPosition: {x: 78.5, y: 10.58, z: 11.309999}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -1719,7 +1719,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 156830396}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.118472196, y: 0.30667645, z: -0.038503185, w: 0.94362676}
+  m_LocalRotation: {x: 0.11847609, y: 0.30658168, z: -0.038491294, w: 0.9436575}
   m_LocalPosition: {x: 78.5, y: 10.58, z: 11.309999}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -7097,7 +7097,7 @@ AudioSource:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 205037187}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
@@ -9362,6 +9362,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3227914708061855002, guid: 2c832c1b30f8ba14bbef1ba46a4aaa2f, type: 3}
       propertyPath: isSound
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3227914708061855002, guid: 2c832c1b30f8ba14bbef1ba46a4aaa2f, type: 3}
+      propertyPath: m_Enabled
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8713608312386573548, guid: 2c832c1b30f8ba14bbef1ba46a4aaa2f, type: 3}
@@ -11823,6 +11827,17 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 555002813}
   m_Mesh: {fileID: 10210, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &559542459 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4353598997340490999, guid: cdcfa03e0a1dbf54881389fb6c43e08e, type: 3}
+  m_PrefabInstance: {fileID: 1934528054}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 060a04e517a403947953878a83ea8c55, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &559596122
 GameObject:
   m_ObjectHideFlags: 0
@@ -15931,6 +15946,17 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 853300872}
   m_Mesh: {fileID: 10210, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &860503371 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1916417610228140499, guid: cdcfa03e0a1dbf54881389fb6c43e08e, type: 3}
+  m_PrefabInstance: {fileID: 1934528054}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 060a04e517a403947953878a83ea8c55, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &872602157
 GameObject:
   m_ObjectHideFlags: 0
@@ -17348,6 +17374,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 3227914708061855002, guid: 2c832c1b30f8ba14bbef1ba46a4aaa2f, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8713608312386573548, guid: 2c832c1b30f8ba14bbef1ba46a4aaa2f, type: 3}
       propertyPath: m_Name
       value: Trace 1
@@ -18074,6 +18104,10 @@ PrefabInstance:
       propertyPath: isVisual
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 3227914708061855002, guid: 2c832c1b30f8ba14bbef1ba46a4aaa2f, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8713608312386573548, guid: 2c832c1b30f8ba14bbef1ba46a4aaa2f, type: 3}
       propertyPath: m_Name
       value: ' Trace 1'
@@ -18157,7 +18191,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 3d1381a65d8e6434cb714b525469aa0b, type: 3}
+  m_Sprite: {fileID: 21300000, guid: b94567a02b1a4bc4aa4aeadc1a9eee8b, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -18547,8 +18581,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c99c9e73068494d42b2ea8cfa7879702, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShaderPosition
-  radius: 0.01
-  worldChangeSpeedMultiplier: 5.2
+  radius: 1
+  worldChangeSpeedMultiplier: 5.5
   namePos: _Position
   nameRadius: _Radius
 --- !u!4 &1028214940
@@ -20555,6 +20589,7 @@ GameObject:
   - component: {fileID: 1228633650}
   - component: {fileID: 1228633652}
   - component: {fileID: 1228633653}
+  - component: {fileID: 1228633654}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -20598,8 +20633,8 @@ MonoBehaviour:
   victoryVideoPlayer: {fileID: 1228633653}
   victoryVideoOverlay: {fileID: 837982389}
   Victory: 0
-  postShaderCameraHoldDuration: 3
-  maxShaderWideShotDuration: 20
+  postShaderCameraHoldDuration: 2
+  maxShaderWideShotDuration: 10
 --- !u!114 &1228633650
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20751,6 +20786,22 @@ VideoPlayer:
   m_WaitForFirstFrame: 1
   m_FrameReadyEventEnabled: 0
   m_VideoShaders: []
+--- !u!114 &1228633654
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1228633647}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa2e1f2003cc4a14ca0c79cd0ee6a9e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CameraMovement
+  cinemachineFollow: {fileID: 156830401}
+  targetOffset: {x: -7.72, y: 10.05, z: -21.82}
+  duration: 3
+  waitTime: 2
 --- !u!1 &1229695210
 GameObject:
   m_ObjectHideFlags: 0
@@ -30655,6 +30706,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1768710974917553497, guid: cdcfa03e0a1dbf54881389fb6c43e08e, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1776674702385969737, guid: cdcfa03e0a1dbf54881389fb6c43e08e, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -30663,6 +30718,22 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 21300000, guid: 2a5e175e0831e2245ae98b91c4c0bf05, type: 3}
+    - target: {fileID: 4260077554572337752, guid: cdcfa03e0a1dbf54881389fb6c43e08e, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4353598997340490999, guid: cdcfa03e0a1dbf54881389fb6c43e08e, type: 3}
+      propertyPath: linkedDiscs.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4353598997340490999, guid: cdcfa03e0a1dbf54881389fb6c43e08e, type: 3}
+      propertyPath: linkedDiscs.Array.data[0].disc
+      value: 
+      objectReference: {fileID: 860503371}
+    - target: {fileID: 4353598997340490999, guid: cdcfa03e0a1dbf54881389fb6c43e08e, type: 3}
+      propertyPath: linkedDiscs.Array.data[0].multiplier
+      value: -1
+      objectReference: {fileID: 0}
     - target: {fileID: 4560435526761943909, guid: cdcfa03e0a1dbf54881389fb6c43e08e, type: 3}
       propertyPath: m_SizeDelta.x
       value: 618.8953
@@ -30675,6 +30746,22 @@ PrefabInstance:
       propertyPath: fadeController
       value: 
       objectReference: {fileID: 1384165721}
+    - target: {fileID: 5570876336711227854, guid: cdcfa03e0a1dbf54881389fb6c43e08e, type: 3}
+      propertyPath: rotateEase
+      value: 26
+      objectReference: {fileID: 0}
+    - target: {fileID: 5570876336711227854, guid: cdcfa03e0a1dbf54881389fb6c43e08e, type: 3}
+      propertyPath: linkedDiscs.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5570876336711227854, guid: cdcfa03e0a1dbf54881389fb6c43e08e, type: 3}
+      propertyPath: linkedDiscs.Array.data[0].disc
+      value: 
+      objectReference: {fileID: 559542459}
+    - target: {fileID: 5570876336711227854, guid: cdcfa03e0a1dbf54881389fb6c43e08e, type: 3}
+      propertyPath: linkedDiscs.Array.data[0].multiplier
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 5941769812645192052, guid: cdcfa03e0a1dbf54881389fb6c43e08e, type: 3}
       propertyPath: m_Sprite
       value: 
@@ -30774,6 +30861,10 @@ PrefabInstance:
     - target: {fileID: 7761355798036031535, guid: cdcfa03e0a1dbf54881389fb6c43e08e, type: 3}
       propertyPath: m_IsActive
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8395955046389730544, guid: cdcfa03e0a1dbf54881389fb6c43e08e, type: 3}
+      propertyPath: m_Enabled
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8961533635037167267, guid: cdcfa03e0a1dbf54881389fb6c43e08e, type: 3}
       propertyPath: m_SizeDelta.x
@@ -31263,6 +31354,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3227914708061855002, guid: 2c832c1b30f8ba14bbef1ba46a4aaa2f, type: 3}
       propertyPath: isSound
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3227914708061855002, guid: 2c832c1b30f8ba14bbef1ba46a4aaa2f, type: 3}
+      propertyPath: m_Enabled
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8713608312386573548, guid: 2c832c1b30f8ba14bbef1ba46a4aaa2f, type: 3}
@@ -33448,7 +33543,8 @@ MonoBehaviour:
     - "Tu que est\xE1s con la ayuda del santuario, puedes pedirle a los dioses que
       me ayuden a encontrar a Sora"
     - "Muchas gracias, de verdad. TE ESTAR\xC9 ESPERANDO..."
-    collect: 1
+    start: 1
+    collect: 0
     endPuzle: 0
     finishLevel: 0
   - dialogue:
@@ -33456,6 +33552,7 @@ MonoBehaviour:
     - Oh, veo que no has conseguido todos los fragmentos. Puedes utilizar tus habilidades
       para ayudarte a encontrarlos.
     - 'Vuelve a verme cuando los tengas todos. '
+    start: 0
     collect: 1
     endPuzle: 0
     finishLevel: 0
@@ -33465,6 +33562,7 @@ MonoBehaviour:
     - "\xBF\xBF\xA1\xA1Qu\xE9!!?? \xBFDe verdad?"
     - "Muchas gracias. Tranquila, ya que toda la escencia de Sora est\xE1 aqui solo
       necesitar\xE9 ayuda para materializarlo."
+    start: 0
     collect: 0
     endPuzle: 1
     finishLevel: 0
@@ -33473,6 +33571,7 @@ MonoBehaviour:
     - "Muchas gracias por tu ayuda. Quiz\xE1 si se puedan rescatar a los dem\xE1s
       gatos del pueblo."
     - "Mira Sora. He Mejorado un mont\xF3n mis habilidades."
+    start: 0
     collect: 0
     endPuzle: 0
     finishLevel: 1

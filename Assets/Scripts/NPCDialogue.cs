@@ -7,6 +7,7 @@ using UnityEngine.UI;
 public class Dialogue
 {
     [TextArea(2, 5)] [SerializeField] private string[] dialogue;
+    [SerializeField] private bool start;
     [SerializeField] private bool collect;
     [SerializeField] private bool endPuzle = false;
     [SerializeField] private bool finishLevel = false;
@@ -14,6 +15,7 @@ public class Dialogue
     public string[] _Dialogue => dialogue;
     public bool EndPuzle => endPuzle;
     public bool Collect => collect;
+    public bool Start => start;
     public bool FinishLevel => finishLevel;
 }
 
@@ -34,26 +36,7 @@ public class NPCDialogue : MonoBehaviour
 
     public void Talk()
     {
-        int dialogueIndex = actualDialogue;
-
-        if (dialogues.Length >= 4)
-        {
-            if (!GameManager.instance.HasOrb)
-            {
-                dialogueIndex = 0;
-            }
-            else if (!GameManager.instance.IsOrbFull)
-            {
-                dialogueIndex = 1;
-            }
-            else
-            {
-                PuzzleManager puzzleManager = GetComponent<PuzzleManager>();
-                dialogueIndex = puzzleManager != null && puzzleManager.solved ? 3 : 2;
-            }
-        }
-
-        dialogueManager.StartDialogue(characterName, dialogues[dialogueIndex], voice, characterFace);
+        dialogueManager.StartDialogue(characterName, dialogues[actualDialogue], voice, characterFace);
     }
 
     public void NextDialogue()

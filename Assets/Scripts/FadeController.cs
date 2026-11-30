@@ -14,10 +14,16 @@ public class FadeController : MonoBehaviour
     }
 
     public void FadeIn()
-    { animator.SetTrigger("FadeIn"); }
-    
+    {
+        animator.ResetTrigger("FadeOut");
+        animator.SetTrigger("FadeIn");
+    }
+
     public void FadeOut()
-    { animator.SetTrigger("FadeOut"); }
+    {
+        animator.ResetTrigger("FadeIn");
+        animator.SetTrigger("FadeOut");
+    }
 
     public void StartGame() { StartCoroutine(startG());}
     
